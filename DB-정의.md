@@ -68,3 +68,53 @@ COMMENT ON COLUMN public.goods.insert_id IS '데이터 생성자 ID';
 COMMENT ON COLUMN public.goods.modified_at IS '데이터 최종 수정일시';
 COMMENT ON COLUMN public.goods.update_id IS '데이터 최종 수정자 ID';
 
+
+3. files
+-- public.files 테이블을 생성합니다.
+CREATE TABLE public.files (
+    /*파일의 고유 ID, 자동으로 1씩 증가합니다. (bigserial은 bigint + auto-increment)*/
+    files_id BIGSERIAL PRIMARY KEY,
+    
+    /*파일이 저장된 후 웹에서 접근 가능한 경로입니다. (예: /uploads/image.jpg)*/
+    file_path VARCHAR(512) NOT NULL,
+    
+    -- 사용자가 업로드한 원본 파일의 이름입니다.
+    file_name VARCHAR(255) NOT NULL,
+    
+    -- 이 파일이 어떤 상품에 속해있는지를 나타내는 외래 키입니다.
+    goods_id BIGINT NOT NULL,
+    
+    -- 해당 레코드를 처음 생성한 사용자의 ID입니다.
+    insert_id BIGINT,
+    
+    -- 해당 레코드를 마지막으로 수정한 사용자의 ID입니다.
+    update_id BIGINT,
+    
+    -- 레코드 생성 시각, 기본값으로 현재 시각이 저장됩니다.
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+    
+    -- 레코드 수정 시각, 기본값으로 현재 시각이 저장됩니다.
+    modified_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+    
+    -- 외래 키 제약조건: goods_id는 public.goods 테이블의 goods_id를 참조합니다.
+    -- 만약 참조하는 상품이 삭제되면, 관련된 파일 정보도 함께 삭제됩니다 (ON DELETE CASCADE).
+    CONSTRAINT fk_goods
+        FOREIGN KEY(goods_id) 
+        REFERENCES public.goods(goods_id)
+        ON DELETE CASCADE
+);
+
+-- 검색 성능 향상을 위해 goods_id에 인덱스를 생성합니다.
+CREATE INDEX idx_files_goods_id ON public.files(goods_id);
+
+-- 테이블과 컬럼에 대한 주석(설명)을 추가합니다.
+COMMENT ON TABLE public.files IS '상품에 첨부된 파일 정보를 저장하는 테이블';
+COMMENT ON COLUMN public.files.files_id IS '파일 고유 ID';
+COMMENT ON COLUMN public.files.file_path IS '웹 접근 가능 파일 경로';
+COMMENT ON COLUMN public.files.file_name IS '원본 파일 이름';
+COMMENT ON COLUMN public.files.goods_id IS '연관된 상품의 ID (FK)';
+COMMENT ON COLUMN public.files.insert_id IS '생성자 ID';
+COMMENT ON COLUMN public.files.update_id IS '수정자 ID';
+COMMENT ON COLUMN public.files.created_at IS '생성 시각';
+COMMENT ON COLUMN public.files.modified_at IS '수정 시각';
+
