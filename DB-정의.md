@@ -42,6 +42,8 @@ CREATE TABLE public.goods (
     goods_name VARCHAR(255) NOT NULL,
     -- 모바일용 상품명
     mobile_goods_name VARCHAR(255) NOT NULL,
+    -- 원산지
+    origin VARCHAR(255) NOT NULL,
     -- 판매 가격
     sales_price BIGINT NOT NULL,
     -- 구매 가격
@@ -54,6 +56,8 @@ CREATE TABLE public.goods (
     modified_at TIMESTAMP NULL DEFAULT NOW(),
     -- 데이터 최종 수정자 ID (member 테이블의 login_id 참조 가능)
     update_id VARCHAR(50) NULL
+    -- AI체크여부
+    ai_check_yn VARCHAR(1) NOT NULL,
 );
 
 -- 테이블에 대한 설명 추가
