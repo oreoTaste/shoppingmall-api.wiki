@@ -79,7 +79,10 @@ COMMENT ON COLUMN public.goods.ai_check_yn IS 'AI체크여부';
 CREATE TABLE public.files (
     /*파일의 고유 ID, 자동으로 1씩 증가합니다. (bigserial은 bigint + auto-increment)*/
     files_id BIGSERIAL PRIMARY KEY,
-    
+
+    /*파일타입(파일:1, 태그:2)*/
+    file_type VARCHAR(1) NOT NULL default '1',
+
     /*파일이 저장된 후 웹에서 접근 가능한 경로입니다. (예: /uploads/image.jpg)*/
     file_path VARCHAR(512) NOT NULL,
     
