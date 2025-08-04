@@ -80,6 +80,9 @@ CREATE TABLE public.files (
     /*파일의 고유 ID, 자동으로 1씩 증가합니다. (bigserial은 bigint + auto-increment)*/
     files_id BIGSERIAL PRIMARY KEY,
 
+    /*대표사진여부*/
+    representative_yn VARCHAR(1) NOT NULL default '0',
+
     /*파일타입(파일:1, 태그:2)*/
     file_type VARCHAR(1) NOT NULL default '1',
 
