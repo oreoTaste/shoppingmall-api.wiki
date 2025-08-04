@@ -121,6 +121,7 @@ CREATE INDEX idx_files_goods_id ON public.files(goods_id);
 -- 테이블과 컬럼에 대한 주석(설명)을 추가합니다.
 COMMENT ON TABLE public.files IS '상품에 첨부된 파일 정보를 저장하는 테이블';
 COMMENT ON COLUMN public.files.files_id IS '파일 고유 ID';
+COMMENT ON COLUMN public.files.representative_yn IS '대표사진 여부';
 COMMENT ON COLUMN public.files.file_path IS '웹 접근 가능 파일 경로';
 COMMENT ON COLUMN public.files.file_name IS '원본 파일 이름';
 COMMENT ON COLUMN public.files.goods_id IS '연관된 상품의 ID (FK)';
