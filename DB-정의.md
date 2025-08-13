@@ -130,3 +130,52 @@ COMMENT ON COLUMN public.files.update_id IS '수정자 ID';
 COMMENT ON COLUMN public.files.created_at IS '생성 시각';
 COMMENT ON COLUMN public.files.modified_at IS '수정 시각';
 
+
+4. 상품 검수 결과 테이블 생성
+CREATE TABLE inspection_history (
+    inspection_id BIGSERIAL PRIMARY KEY,  -- 검수 내역 고유 ID (자동 증가)
+    goods_id BIGINT NOT NULL,             -- 상품 ID
+    inspection_date DATE NOT NULL DEFAULT CURRENT_DATE, -- 검수 일자 (기본값: 현재 날짜)
+    is_approved VARCHAR(1) NOT NULL,      -- 검수 성공 여부 ('Y': 성공, 'C': 검수 전, 'N': 실패)
+    failure_code VARCHAR(1),              -- 실패 코드 (1:정보 불일치, 2:오탈자, 3:이미지 불일치, 4:금칙어, 9:기타)
+    failure_reason VARCHAR(1000),         -- 실패 사유
+    inspector_id VARCHAR(7)               -- 검수자 ID
+);
+
+-- 테이블 및 컬럼에 대한 설명 추가
+COMMENT ON TABLE inspection_history IS '상품 검수 결과 이력을 저장하는 테이블';
+COMMENT ON COLUMN inspection_history.inspection_id IS '검수 내역의 고유 식별자 (자동 생성)';
+COMMENT ON COLUMN inspection_history.goods_id IS '검수를 받은 상품의 고유 ID (goods 테이블 참조)';
+COMMENT ON COLUMN inspection_history.inspection_date IS '검수를 수행한 날짜';
+COMMENT ON COLUMN inspection_history.is_approved IS '검수 통과 여부 (Y: 성공, C: 검수 전, N: 실패)';
+COMMENT ON COLUMN inspection_history.failure_code IS '검수 실패 시의 원인 분류 코드';
+COMMENT ON COLUMN inspection_history.failure_reason IS '검수 실패에 대한 상세한 설명';
+COMMENT ON COLUMN inspection_history.inspector_id IS '검수를 수행한 AI';
+
+
+5. 금칙어 테이블 생성 (고유 ID를 기본 키로 사용)
+CREATE TABLE forbidden_words (
+    forbidden_word_id BIGSERIAL PRIMARY KEY, -- 금칙어 정책의 고유 식별자 (자동 증가)
+    word VARCHAR(100) NOT NULL,            -- 금칙어
+    company_code VARCHAR(6),             -- 적용 대상 업체 코드 (NULL이면 전체 적용)
+    start_date DATE NOT NULL,            -- 적용 시작일
+    end_date DATE,                       -- 적용 종료일 (NULL이면 영구 적용)
+    reason VARCHAR(255),                 -- 금칙어 지정 사유
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP, -- 레코드 생성일시
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP  -- 레코드 수정일시
+);
+
+-- 테이블 및 컬럼에 대한 설명 추가
+COMMENT ON TABLE forbidden_words IS '상품 등록 및 수정 시 사용할 수 없는 단어를 관리하는 테이블';
+COMMENT ON COLUMN forbidden_words.forbidden_word_id IS '각 금칙어 정책을 식별하는 고유 ID';
+COMMENT ON COLUMN forbidden_words.word IS '금지된 단어 또는 문구';
+COMMENT ON COLUMN forbidden_words.company_code IS '특정 업체에만 적용될 경우의 업체 식별 코드. NULL일 경우 모든 업체에 적용.';
+COMMENT ON COLUMN forbidden_words.start_date IS '이 금칙어 정책이 효력을 발휘하기 시작하는 날짜';
+COMMENT ON COLUMN forbidden_words.end_date IS '이 금칙어 정책이 만료되는 날짜. NULL 값은 영구적으로 적용됨을 의미.';
+COMMENT ON COLUMN forbidden_words.reason IS '해당 단어가 금칙어로 지정된 이유나 근거 (예: 관련 법규, 내부 정책 등)';
+COMMENT ON COLUMN forbidden_words.created_at IS '해당 레코드가 생성된 시점';
+COMMENT ON COLUMN forbidden_words.updated_at IS '해당 레코드가 마지막으로 수정된 시점';
+
+-- 데이터 검색 성능 향상을 위해 자주 사용될 컬럼에 인덱스(Index) 생성
+CREATE INDEX idx_forbidden_words_date_range ON forbidden_words (start_date, end_date);
+CREATE INDEX idx_forbidden_words_word ON forbidden_words (word);
