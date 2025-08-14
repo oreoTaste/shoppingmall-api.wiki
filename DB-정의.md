@@ -158,8 +158,8 @@ CREATE TABLE forbidden_words (
     forbidden_word_id BIGSERIAL PRIMARY KEY, -- 금칙어 정책의 고유 식별자 (자동 증가)
     word VARCHAR(100) NOT NULL,            -- 금칙어
     company_code VARCHAR(6),             -- 적용 대상 업체 코드 (NULL이면 전체 적용)
-    start_date DATE NOT NULL,            -- 적용 시작일
-    end_date DATE,                       -- 적용 종료일 (NULL이면 영구 적용)
+    start_date DATE NOT NULL DEFAULT CURRENT_TIMESTAMP,            -- 적용 시작일
+    end_date DATE NOT NULL,                       -- 적용 종료일 (NULL이면 영구 적용)
     reason VARCHAR(255),                 -- 금칙어 지정 사유
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP, -- 레코드 생성일시
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP  -- 레코드 수정일시
