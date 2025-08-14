@@ -135,11 +135,11 @@ COMMENT ON COLUMN public.files.modified_at IS '수정 시각';
 CREATE TABLE inspection_history (
     inspection_id BIGSERIAL PRIMARY KEY,  -- 검수 내역 고유 ID (자동 증가)
     goods_id BIGINT NOT NULL,             -- 상품 ID
-    inspection_date DATE NOT NULL DEFAULT CURRENT_DATE, -- 검수 일자 (기본값: 현재 날짜)
+    inspection_date timestamptz NOT NULL DEFAULT CURRENT_DATE, -- 검수 일자 (기본값: 현재 날짜)
     is_approved VARCHAR(1) NOT NULL,      -- 검수 성공 여부 ('Y': 성공, 'C': 검수 전, 'N': 실패)
     failure_code VARCHAR(1),              -- 실패 코드 (1:정보 불일치, 2:오탈자, 3:이미지 불일치, 4:금칙어, 9:기타)
     failure_reason VARCHAR(1000),         -- 실패 사유
-    inspector_id VARCHAR(7)               -- 검수자 ID
+    inspector_id varchar(20)               -- 검수자 ID
 );
 
 -- 테이블 및 컬럼에 대한 설명 추가
