@@ -206,7 +206,7 @@ CREATE TABLE category (
 -- 테이블 및 컬럼에 대한 설명 추가
 COMMENT ON TABLE category IS '상품의 카테고리를 관리하는 테이블';
 COMMENT ON COLUMN category.category_id IS '카테고리를 식별하는 고유 ID';
-COMMENT ON COLUMN category.level IS '카테고리 레벨(대분류:0, 중분류:1, 소분류:2, 세분류:3)';
+COMMENT ON COLUMN category.level IS '카테고리 레벨(대분류:1, 중분류:2, 소분류:3, 세분류:4)';
 COMMENT ON COLUMN category.code IS '카테고리 코드';
 COMMENT ON COLUMN category.name IS '카테고리 정의';
 COMMENT ON COLUMN category.parent_code IS '카테고리 상위레벨의 코드';
