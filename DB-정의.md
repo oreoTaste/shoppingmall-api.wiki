@@ -163,6 +163,10 @@ CREATE TABLE forbidden_words (
     reason VARCHAR(255),                 -- 금칙어 지정 사유
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP, -- 레코드 생성일시
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP  -- 레코드 수정일시
+    lgroup VARCHAR(2),
+    mgroup VARCHAR(2),
+    sgroup VARCHAR(2),
+    dgroup VARCHAR(2)
 );
 
 -- 테이블 및 컬럼에 대한 설명 추가
@@ -175,6 +179,10 @@ COMMENT ON COLUMN forbidden_words.end_date IS '이 금칙어 정책이 만료되
 COMMENT ON COLUMN forbidden_words.reason IS '해당 단어가 금칙어로 지정된 이유나 근거 (예: 관련 법규, 내부 정책 등)';
 COMMENT ON COLUMN forbidden_words.created_at IS '해당 레코드가 생성된 시점';
 COMMENT ON COLUMN forbidden_words.updated_at IS '해당 레코드가 마지막으로 수정된 시점';
+COMMENT ON COLUMN forbidden_words.lgroup IS '상품 대분류 기준. NULL일 경우 전체적용';
+COMMENT ON COLUMN forbidden_words.mgroup IS '상품 중분류 기준. NULL일 경우 전체적용';
+COMMENT ON COLUMN forbidden_words.sgroup IS '상품 소분류 기준. NULL일 경우 전체적용';
+COMMENT ON COLUMN forbidden_words.dgroup IS '상품 세분류 기준. NULL일 경우 전체적용';
 
 -- 데이터 검색 성능 향상을 위해 자주 사용될 컬럼에 인덱스(Index) 생성
 CREATE INDEX idx_forbidden_words_date_range ON forbidden_words (start_date, end_date);
