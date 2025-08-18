@@ -191,3 +191,23 @@ COMMENT ON COLUMN forbidden_words.dgroup IS '상품 세분류 기준. NULL일 �
 -- 데이터 검색 성능 향상을 위해 자주 사용될 컬럼에 인덱스(Index) 생성
 CREATE INDEX idx_forbidden_words_date_range ON forbidden_words (start_date, end_date);
 CREATE INDEX idx_forbidden_words_word ON forbidden_words (word);
+
+
+
+6. 카테고리
+CREATE TABLE category (
+    category_id SERIAL PRIMARY KEY,
+    level INT NOT NULL,  -- 1: lgroup, 2: mgroup, ...
+    code VARCHAR(2) NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    parent_code VARCHAR(2) -- 상위 카테고리 코드 (lgroup의 경우 NULL)
+);
+
+-- 테이블 및 컬럼에 대한 설명 추가
+COMMENT ON TABLE category IS '상품의 카테고리를 관리하는 테이블';
+COMMENT ON COLUMN category.category_id IS '카테고리를 식별하는 고유 ID';
+COMMENT ON COLUMN category.level IS '카테고리 레벨(대분류:0, 중분류:1, 소분류:2, 세분류:3)';
+COMMENT ON COLUMN category.code IS '카테고리 코드';
+COMMENT ON COLUMN category.name IS '카테고리 정의';
+COMMENT ON COLUMN category.parent_code IS '카테고리 상위레벨의 코드';
+
