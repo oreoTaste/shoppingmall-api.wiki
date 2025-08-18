@@ -73,6 +73,10 @@ COMMENT ON COLUMN public.goods.modified_at IS '데이터 최종 수정일시';
 COMMENT ON COLUMN public.goods.update_id IS '데이터 최종 수정자 ID';
 COMMENT ON COLUMN public.goods.origin IS '원산지';
 COMMENT ON COLUMN public.goods.ai_check_yn IS 'AI체크여부';
+COMMENT ON COLUMN public.goods.lgroup IS '대분류';
+COMMENT ON COLUMN public.goods.mgroup IS '중분류';
+COMMENT ON COLUMN public.goods.sgroup IS '소분류';
+COMMENT ON COLUMN public.goods.dgroup IS '세분류';
 
 3. files
 -- public.files 테이블을 생성합니다.
