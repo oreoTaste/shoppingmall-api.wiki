@@ -199,8 +199,8 @@ CREATE TABLE category (
     category_id SERIAL PRIMARY KEY,
     level INT NOT NULL,  -- 1: lgroup, 2: mgroup, ...
     code VARCHAR(2) NOT NULL,
-    name VARCHAR(255) NOT NULL,
-    parent_code VARCHAR(2) -- 상위 카테고리 코드 (lgroup의 경우 NULL)
+    name VARCHAR(255),
+    parent_code VARCHAR(6) -- 상위 카테고리 코드 (lgroup의 경우 NULL)
 );
 
 -- 테이블 및 컬럼에 대한 설명 추가
@@ -210,4 +210,10 @@ COMMENT ON COLUMN category.level IS '카테고리 레벨(대분류:1, 중분류:
 COMMENT ON COLUMN category.code IS '카테고리 코드';
 COMMENT ON COLUMN category.name IS '카테고리 정의';
 COMMENT ON COLUMN category.parent_code IS '카테고리 상위레벨의 코드';
+
+ALTER TABLE public.category
+ADD CONSTRAINT category_pk PRIMARY KEY (category_id);
+
+CREATE INDEX idx_category_level_code ON public.category ("level", code);
+CREATE INDEX idx_category_parent_level_code ON public.category (parent_code, "level", code);
 
