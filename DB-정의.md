@@ -61,7 +61,7 @@ CREATE TABLE public.goods (
     lgroup varchar(2) NULL,
     mgroup varchar(2) NULL,
     sgroup varchar(2) NULL,
-    dgroup varchar(2) NULL,
+    dgroup varchar(2) NULL
 );
 
 -- 테이블에 대한 설명 추가
@@ -170,7 +170,7 @@ CREATE TABLE forbidden_words (
     end_date DATE NOT NULL,                       -- 적용 종료일 (NULL이면 영구 적용)
     reason VARCHAR(255),                 -- 금칙어 지정 사유
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP, -- 레코드 생성일시
-    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP  -- 레코드 수정일시
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,  -- 레코드 수정일시
     lgroup VARCHAR(2),
     mgroup VARCHAR(2),
     sgroup VARCHAR(2),
