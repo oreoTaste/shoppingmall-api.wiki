@@ -57,7 +57,11 @@ CREATE TABLE public.goods (
     -- 데이터 최종 수정자 ID (member 테이블의 login_id 참조 가능)
     update_id VARCHAR(50) NULL,
     -- AI체크여부
-    ai_check_yn VARCHAR(1) NOT NULL
+    ai_check_yn VARCHAR(1) NOT NULL,
+    lgroup varchar(2) NULL,
+    mgroup varchar(2) NULL,
+    sgroup varchar(2) NULL,
+    dgroup varchar(2) NULL,
 );
 
 -- 테이블에 대한 설명 추가
