@@ -222,7 +222,6 @@ CREATE TABLE goods_batch_request (
     request_id BIGSERIAL PRIMARY KEY, -- 각 요청 건의 고유 ID (자동 증가)
     batch_job_id VARCHAR(255) NOT NULL, -- 동일한 ZIP 파일에서 온 요청들을 묶는 ID
     status VARCHAR(20) NOT NULL DEFAULT 'PENDING', -- 처리 상태 (PENDING, PROCESSING, COMPLETED, FAILED)
-    
     -- CSV 파일의 모든 컬럼을 그대로 포함
     goods_name VARCHAR(255),
     mobile_goods_name VARCHAR(255),
@@ -246,6 +245,7 @@ CREATE TABLE goods_batch_request (
     dgroup_name VARCHAR(50),
     
     -- 처리 결과 및 기타 정보
+    inspection_status VARCHAR(20), -- 점검 결과 (COMPLETED, FAILED)
     error_message TEXT, -- 실패 시 에러 메시지
     retries INT DEFAULT 0, -- 재시도 횟수
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP, -- 요청 생성 시각
@@ -257,3 +257,4 @@ CREATE INDEX idx_goods_batch_request_status ON goods_batch_request(status);
 CREATE INDEX idx_goods_batch_request_batch_job_id ON goods_batch_request(batch_job_id);
 
 COMMENT ON COLUMN goods_batch_request.status IS '처리 상태: PENDING(대기), PROCESSING(처리중), COMPLETED(완료), FAILED(실패)';
+COMMENT ON COLUMN goods_batch_request.inspection_status IS '점검 결과: COMPLETED(완료), FAILED(실패)';
