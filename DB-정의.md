@@ -200,7 +200,7 @@ CREATE INDEX idx_forbidden_words_word ON forbidden_words (word);
 
 6. 카테고리
 CREATE TABLE category (
-    category_id SERIAL PRIMARY KEY,
+    category_id SERIAL,
     level INT NOT NULL,  -- 1: lgroup, 2: mgroup, ...
     code VARCHAR(2) NOT NULL,
     name VARCHAR(255),
