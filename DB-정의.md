@@ -217,3 +217,43 @@ ADD CONSTRAINT category_pk PRIMARY KEY (category_id);
 CREATE INDEX idx_category_level_code ON public.category ("level", code);
 CREATE INDEX idx_category_parent_level_code ON public.category (parent_code, "level", code);
 
+7. 배치테이블
+CREATE TABLE goods_batch_request (
+    request_id BIGSERIAL PRIMARY KEY, -- 각 요청 건의 고유 ID (자동 증가)
+    batch_job_id VARCHAR(255) NOT NULL, -- 동일한 ZIP 파일에서 온 요청들을 묶는 ID
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDING', -- 처리 상태 (PENDING, PROCESSING, COMPLETED, FAILED)
+    
+    -- CSV 파일의 모든 컬럼을 그대로 포함
+    goods_name VARCHAR(255),
+    mobile_goods_name VARCHAR(255),
+    sales_price NUMERIC(19, 2),
+    buy_price NUMERIC(19, 2),
+    origin VARCHAR(100),
+    image_html TEXT,
+    
+    -- 파일 경로를 영구적으로 저장
+    representative_file_path VARCHAR(512), -- 대표 이미지 파일의 실제 저장 경로
+    image_files_paths TEXT,                -- 추가 이미지 파일들의 경로 (쉼표로 구분)
+    
+    -- 카테고리 정보
+    lgroup VARCHAR(10),
+    lgroup_name VARCHAR(50),
+    mgroup VARCHAR(10),
+    mgroup_name VARCHAR(50),
+    sgroup VARCHAR(10),
+    sgroup_name VARCHAR(50),
+    dgroup VARCHAR(10),
+    dgroup_name VARCHAR(50),
+    
+    -- 처리 결과 및 기타 정보
+    error_message TEXT, -- 실패 시 에러 메시지
+    retries INT DEFAULT 0, -- 재시도 횟수
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP, -- 요청 생성 시각
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP  -- 마지막 업데이트 시각
+);
+
+-- 빠른 조회를 위한 인덱스 생성
+CREATE INDEX idx_goods_batch_request_status ON goods_batch_request(status);
+CREATE INDEX idx_goods_batch_request_batch_job_id ON goods_batch_request(batch_job_id);
+
+COMMENT ON COLUMN goods_batch_request.status IS '처리 상태: PENDING(대기), PROCESSING(처리중), COMPLETED(완료), FAILED(실패)';
