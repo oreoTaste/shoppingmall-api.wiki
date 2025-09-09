@@ -258,8 +258,8 @@ CREATE TABLE goods_batch_request (
 );
 
 -- 빠른 조회를 위한 인덱스 생성
+CREATE INDEX idx_goods_batch_request_created_at ON public.goods_batch_request (created_at);
 CREATE INDEX idx_goods_batch_request_status ON goods_batch_request(status, goods_code);
-CREATE INDEX idx_goods_batch_request_batch_job_id ON goods_batch_request(batch_job_id);
 
 COMMENT ON COLUMN goods_batch_request.status IS '처리 상태: PENDING(대기), PROCESSING(처리중), COMPLETED(완료), FAILED(실패)';
 COMMENT ON COLUMN goods_batch_request.inspection_status IS '점검 결과: COMPLETED(완료), FAILED(실패)';
