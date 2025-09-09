@@ -233,7 +233,7 @@ CREATE TABLE goods_batch_request (
     buy_price NUMERIC(19, 2),
     goods_info TEXT,
     image_html TEXT,
-    representative_file_path VARCHAR(512), -- 대표 이미지 파일의 실제 저장 경로
+    representative_file VARCHAR(512), -- 대표 이미지 파일의 실제 저장 경로
     lgroup VARCHAR(10),
     lgroup_name VARCHAR(50),
     mgroup VARCHAR(10),
