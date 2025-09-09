@@ -226,7 +226,6 @@ CREATE TABLE goods_batch_request (
     request_id BIGSERIAL PRIMARY KEY, -- 각 요청 건의 고유 ID (자동 증가)
     batch_job_id VARCHAR(255) NOT NULL, -- 동일한 ZIP 파일에서 온 요청들을 묶는 ID
     status VARCHAR(20) NOT NULL DEFAULT 'PENDING', -- 처리 상태 (PENDING, PROCESSING, COMPLETED, FAILED)
-    -- CSV 파일의 모든 컬럼을 그대로 포함
     goods_code VARCHAR(10),
     goods_name VARCHAR(255),
     mobile_goods_name VARCHAR(255),
@@ -234,11 +233,7 @@ CREATE TABLE goods_batch_request (
     buy_price NUMERIC(19, 2),
     goods_info TEXT,
     image_html TEXT,
-    
-    -- 파일 경로를 영구적으로 저장
     representative_file_path VARCHAR(512), -- 대표 이미지 파일의 실제 저장 경로
-    
-    -- 카테고리 정보
     lgroup VARCHAR(10),
     lgroup_name VARCHAR(50),
     mgroup VARCHAR(10),
@@ -247,8 +242,6 @@ CREATE TABLE goods_batch_request (
     sgroup_name VARCHAR(50),
     dgroup VARCHAR(10),
     dgroup_name VARCHAR(50),
-    
-    -- 처리 결과 및 기타 정보
     inspection_status VARCHAR(20), -- 점검 결과 (COMPLETED, FAILED)
     error_message TEXT, -- 실패 시 에러 메시지
     retries INT DEFAULT 0, -- 재시도 횟수
