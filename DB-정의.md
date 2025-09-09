@@ -227,6 +227,7 @@ CREATE TABLE goods_batch_request (
     batch_job_id VARCHAR(255) NOT NULL, -- 동일한 ZIP 파일에서 온 요청들을 묶는 ID
     status VARCHAR(20) NOT NULL DEFAULT 'PENDING', -- 처리 상태 (PENDING, PROCESSING, COMPLETED, FAILED)
     -- CSV 파일의 모든 컬럼을 그대로 포함
+    goods_code VARCHAR(10),
     goods_name VARCHAR(255),
     mobile_goods_name VARCHAR(255),
     sales_price NUMERIC(19, 2),
@@ -257,7 +258,7 @@ CREATE TABLE goods_batch_request (
 );
 
 -- 빠른 조회를 위한 인덱스 생성
-CREATE INDEX idx_goods_batch_request_status ON goods_batch_request(status);
+CREATE INDEX idx_goods_batch_request_status ON goods_batch_request(status, goods_code);
 CREATE INDEX idx_goods_batch_request_batch_job_id ON goods_batch_request(batch_job_id);
 
 COMMENT ON COLUMN goods_batch_request.status IS '처리 상태: PENDING(대기), PROCESSING(처리중), COMPLETED(완료), FAILED(실패)';
