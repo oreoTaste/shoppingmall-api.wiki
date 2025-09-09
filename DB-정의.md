@@ -232,7 +232,7 @@ CREATE TABLE goods_batch_request (
     mobile_goods_name VARCHAR(255),
     sales_price NUMERIC(19, 2),
     buy_price NUMERIC(19, 2),
-    origin VARCHAR(100),
+    goods_info TEXT,
     image_html TEXT,
     
     -- 파일 경로를 영구적으로 저장
