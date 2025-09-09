@@ -237,7 +237,6 @@ CREATE TABLE goods_batch_request (
     
     -- 파일 경로를 영구적으로 저장
     representative_file_path VARCHAR(512), -- 대표 이미지 파일의 실제 저장 경로
-    image_files_paths TEXT,                -- 추가 이미지 파일들의 경로 (쉼표로 구분)
     
     -- 카테고리 정보
     lgroup VARCHAR(10),
