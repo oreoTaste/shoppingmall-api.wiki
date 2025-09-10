@@ -1,5 +1,5 @@
 1. member
-
+```
 CREATE TABLE public.member (
     -- 회원의 고유 ID (기본 키)
     member_id BIGSERIAL PRIMARY KEY,
@@ -32,9 +32,10 @@ COMMENT ON COLUMN public.member.admin_yn IS '관리자 여부 (Y/N)';
 COMMENT ON COLUMN public.member.insert_id IS '데이터 생성자 ID';
 COMMENT ON COLUMN public.member.update_id IS '데이터 최종 수정자 ID';
 COMMENT ON COLUMN public.member.modified_at IS '데이터 최종 수정일시';
-
+```
 
 2. goods
+```
 CREATE TABLE public.goods (
     -- 상품의 고유 ID (기본 키)
     goods_id BIGSERIAL PRIMARY KEY,
@@ -81,8 +82,9 @@ COMMENT ON COLUMN public.goods.lgroup IS '대분류';
 COMMENT ON COLUMN public.goods.mgroup IS '중분류';
 COMMENT ON COLUMN public.goods.sgroup IS '소분류';
 COMMENT ON COLUMN public.goods.dgroup IS '세분류';
-
+```
 3. files
+```
 -- public.files 테이블을 생성합니다.
 CREATE TABLE public.files (
     /*파일의 고유 ID, 자동으로 1씩 증가합니다. (bigserial은 bigint + auto-increment)*/
@@ -137,9 +139,10 @@ COMMENT ON COLUMN public.files.insert_id IS '생성자 ID';
 COMMENT ON COLUMN public.files.update_id IS '수정자 ID';
 COMMENT ON COLUMN public.files.created_at IS '생성 시각';
 COMMENT ON COLUMN public.files.modified_at IS '수정 시각';
-
+```
 
 4. 상품 검수 결과 테이블 생성
+```
 CREATE TABLE inspection_history (
     inspection_id BIGSERIAL PRIMARY KEY,  -- 검수 내역 고유 ID (자동 증가)
     goods_id BIGINT NOT NULL,             -- 상품 ID
@@ -159,9 +162,10 @@ COMMENT ON COLUMN inspection_history.is_approved IS '검수 통과 여부 (Y: �
 COMMENT ON COLUMN inspection_history.failure_code IS '검수 실패 시의 원인 분류 코드';
 COMMENT ON COLUMN inspection_history.failure_reason IS '검수 실패에 대한 상세한 설명';
 COMMENT ON COLUMN inspection_history.inspector_id IS '검수를 수행한 AI';
-
+```
 
 5. 금칙어 테이블 생성 (고유 ID를 기본 키로 사용)
+```
 CREATE TABLE forbidden_words (
     forbidden_word_id BIGSERIAL PRIMARY KEY, -- 금칙어 정책의 고유 식별자 (자동 증가)
     word VARCHAR(100) NOT NULL,            -- 금칙어
@@ -195,10 +199,11 @@ COMMENT ON COLUMN forbidden_words.dgroup IS '상품 세분류 기준. NULL일 �
 -- 데이터 검색 성능 향상을 위해 자주 사용될 컬럼에 인덱스(Index) 생성
 CREATE INDEX idx_forbidden_words_date_range ON forbidden_words (start_date, end_date);
 CREATE INDEX idx_forbidden_words_word ON forbidden_words (word);
-
+```
 
 
 6. 카테고리
+```
 CREATE TABLE category (
     category_id SERIAL,
     level INT NOT NULL,  -- 1: lgroup, 2: mgroup, ...
@@ -220,8 +225,10 @@ ADD CONSTRAINT category_pk PRIMARY KEY (category_id);
 
 CREATE INDEX idx_category_level_code ON public.category ("level", code);
 CREATE INDEX idx_category_parent_level_code ON public.category (parent_code, "level", code);
+```
 
 7. 배치테이블
+```
 CREATE TABLE goods_batch_request (
     request_id BIGSERIAL PRIMARY KEY, -- 각 요청 건의 고유 ID (자동 증가)
     batch_job_id VARCHAR(255) NOT NULL, -- 동일한 ZIP 파일에서 온 요청들을 묶는 ID
@@ -255,3 +262,4 @@ CREATE INDEX idx_goods_batch_request_status ON goods_batch_request(status, goods
 
 COMMENT ON COLUMN goods_batch_request.status IS '처리 상태: PENDING(대기), PROCESSING(처리중), COMPLETED(완료), FAILED(실패)';
 COMMENT ON COLUMN goods_batch_request.inspection_status IS '점검 결과: COMPLETED(완료), FAILED(실패)';
+```
