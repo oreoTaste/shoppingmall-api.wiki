@@ -139,6 +139,7 @@ COMMENT ON COLUMN public.files.insert_id IS '생성자 ID';
 COMMENT ON COLUMN public.files.update_id IS '수정자 ID';
 COMMENT ON COLUMN public.files.created_at IS '생성 시각';
 COMMENT ON COLUMN public.files.modified_at IS '수정 시각';
+COMMENT ON COLUMN public.files.file_type IS '파일 타입 (1: 파일, 2: 태그)';
 ```
 
 4. 상품 검수 결과 테이블 생성
@@ -260,6 +261,33 @@ CREATE TABLE goods_batch_request (
 CREATE INDEX idx_goods_batch_request_created_at ON public.goods_batch_request (created_at);
 CREATE INDEX idx_goods_batch_request_status ON goods_batch_request(status, goods_code);
 
+-- 코멘트
+-- 테이블 설명 추가
+COMMENT ON TABLE public.goods_batch_request IS '상품 일괄 등록 요청 데이터를 임시 저장하는 테이블';
+
+-- 컬럼 설명 추가
+COMMENT ON COLUMN public.goods_batch_request.request_id IS '요청 건의 고유 ID';
+COMMENT ON COLUMN public.goods_batch_request.batch_job_id IS '동일한 ZIP 파일에서 온 요청들을 묶는 배치 작업 ID';
+COMMENT ON COLUMN public.goods_batch_request.goods_code IS '상품 코드';
+COMMENT ON COLUMN public.goods_batch_request.goods_name IS '상품명';
+COMMENT ON COLUMN public.goods_batch_request.mobile_goods_name IS '모바일용 상품명';
+COMMENT ON COLUMN public.goods_batch_request.sale_price IS '판매 가격';
+COMMENT ON COLUMN public.goods_batch_request.buy_price IS '구매 가격';
+COMMENT ON COLUMN public.goods_batch_request.goods_info IS '상품 상세 정보';
+COMMENT ON COLUMN public.goods_batch_request.image_html IS '상품 이미지 HTML';
+COMMENT ON COLUMN public.goods_batch_request.representative_file IS '대표 이미지 파일 경로';
+COMMENT ON COLUMN public.goods_batch_request.lgroup IS '대분류 코드';
+COMMENT ON COLUMN public.goods_batch_request.lgroup_name IS '대분류명';
+COMMENT ON COLUMN public.goods_batch_request.mgroup IS '중분류 코드';
+COMMENT ON COLUMN public.goods_batch_request.mgroup_name IS '중분류명';
+COMMENT ON COLUMN public.goods_batch_request.sgroup IS '소분류 코드';
+COMMENT ON COLUMN public.goods_batch_request.sgroup_name IS '소분류명';
+COMMENT ON COLUMN public.goods_batch_request.dgroup IS '세분류 코드';
+COMMENT ON COLUMN public.goods_batch_request.dgroup_name IS '세분류명';
+COMMENT ON COLUMN public.goods_batch_request.error_message IS '실패 시 에러 메시지';
+COMMENT ON COLUMN public.goods_batch_request.retries IS '재시도 횟수';
 COMMENT ON COLUMN goods_batch_request.status IS '처리 상태: PENDING(대기), PROCESSING(처리중), COMPLETED(완료), FAILED(실패)';
 COMMENT ON COLUMN goods_batch_request.inspection_status IS '점검 결과: COMPLETED(완료), FAILED(실패)';
+COMMENT ON COLUMN public.goods_batch_request.created_at IS '요청 생성 시각';
+COMMENT ON COLUMN public.goods_batch_request.updated_at IS '마지막 업데이트 시각';
 ```
