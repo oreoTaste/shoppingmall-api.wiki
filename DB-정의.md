@@ -291,3 +291,23 @@ COMMENT ON COLUMN goods_batch_request.inspection_status IS '점검 결과: COMPL
 COMMENT ON COLUMN public.goods_batch_request.created_at IS '요청 생성 시각';
 COMMENT ON COLUMN public.goods_batch_request.updated_at IS '마지막 업데이트 시각';
 ```
+
+
+8. 배치 데이터 인입 테이블
+```
+create table goods_batch_in (
+	yyyymmdd varchar(8) not null primary key,
+	created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP, -- 요청 생성 시각
+	use_yn varchar(1) default 'Y' not null
+);
+
+
+-- 코멘트
+-- 테이블 설명 추가
+COMMENT ON TABLE public.goods_batch_in IS 'goods_batch_request 테이블에 데이터 입력완료 여부 테이블(daily)';
+
+-- 컬럼 설명 추가
+COMMENT ON COLUMN public.goods_batch_in.yyyymmdd IS '요청일자';
+COMMENT ON COLUMN public.goods_batch_in.created_at IS '요청 생성 시각';
+COMMENT ON COLUMN public.goods_batch_in.use_yn IS '사용여부';
+```
