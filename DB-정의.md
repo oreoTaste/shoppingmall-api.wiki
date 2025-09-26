@@ -298,7 +298,8 @@ COMMENT ON COLUMN public.goods_batch_request.updated_at IS '마지막 업데이�
 create table goods_batch_in (
 	yyyymmdd varchar(8) not null primary key,
 	created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP, -- 요청 생성 시각
-	use_yn varchar(1) default 'Y' not null
+	use_yn varchar(1) default 'Y' not null,
+	status varchar(7) not null
 );
 
 
@@ -310,4 +311,5 @@ COMMENT ON TABLE public.goods_batch_in IS 'goods_batch_request 테이블에 데�
 COMMENT ON COLUMN public.goods_batch_in.yyyymmdd IS '요청일자';
 COMMENT ON COLUMN public.goods_batch_in.created_at IS '요청 생성 시각';
 COMMENT ON COLUMN public.goods_batch_in.use_yn IS '사용여부';
+COMMENT ON COLUMN public.goods_batch_in.status IS '상태값(PENDING:시작, SUCCESS:성공종료)';
 ```
