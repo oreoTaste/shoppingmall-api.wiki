@@ -296,10 +296,11 @@ COMMENT ON COLUMN public.goods_batch_request.updated_at IS '마지막 업데이�
 8. 배치 데이터 인입 테이블
 ```
 create table goods_batch_in (
-	yyyymmdd varchar(8) not null primary key,
+	yyyymmdd varchar(8) not null,
 	created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP, -- 요청 생성 시각
 	use_yn varchar(1) default 'Y' not null,
-	status varchar(7) not null
+	status varchar(7) not null,
+	PRIMARY KEY (yyyymmdd, created_at, use_yn, status)
 );
 
 
